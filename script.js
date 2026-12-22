@@ -1,0 +1,10 @@
+const body=document.body;const langBtn=document.getElementById('langBtn');const menuBtn=document.getElementById('menuBtn');const nav=document.getElementById('nav');let lang='ar';
+function setLanguage(next){lang=next;const isArabic=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=isArabic?'rtl':'ltr';body.classList.toggle('ltr',!isArabic);body.classList.toggle('rtl',isArabic);document.querySelectorAll('[data-ar][data-en]').forEach(el=>{const value=el.dataset[lang];if(value!==undefined)el.innerHTML=value});langBtn.textContent=isArabic?'EN':'AR';}
+langBtn.addEventListener('click',()=>setLanguage(lang==='ar'?'en':'ar'));
+menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const filter=btn.dataset.filter;document.querySelectorAll('.web-card').forEach(card=>{card.hidden=filter!=='all'&&card.dataset.category!==filter})}));
+document.getElementById('year').textContent=new Date().getFullYear();
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');observer.unobserve(entry.target)}}),{threshold:.08});
+document.querySelectorAll('.service-card,.project-card,.web-card,.skill,.process-card,.cert-card,.design-card,.timeline-content').forEach(el=>{el.style.opacity='0';el.style.transform='translateY(16px)';el.style.transition='opacity .55s ease, transform .55s ease';observer.observe(el)});
+const style=document.createElement('style');style.textContent='.in-view{opacity:1!important;transform:translateY(0)!important}';document.head.appendChild(style);
